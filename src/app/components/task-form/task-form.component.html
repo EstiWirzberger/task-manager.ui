@@ -1,0 +1,79 @@
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white">
+    ניהול משימה
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Title -->
+      <div class="mb-3">
+        <label class="form-label">כותרת *</label>
+
+        <input  type="text" class="form-control" formControlName="title"
+          [class.is-invalid]="f['title'].invalid && f['title'].touched">
+
+        <div *ngIf="f['title'].invalid && f['title'].touched" class="text-danger small">
+          חובה להזין כותרת
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label class="form-label">תיאור</label>
+        <textarea  class="form-control" formControlName="description"></textarea>
+      </div>
+
+      <!-- Row -->
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">עדיפות</label>
+          <select class="form-select" formControlName="priority">
+            <option>נמוכה</option>
+            <option>בינונית</option>
+            <option>גבוהה</option>
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">סטטוס</label>
+          <select    class="form-select" formControlName="status">
+            <option>ממתינה</option>
+            <option>בתהליך</option>
+            <option>הושלמה</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Date -->
+      <div class="mb-3">
+        <label class="form-label">תאריך יעד *</label>
+
+        <input   type="date" class="form-control" formControlName="dueDate"
+          [class.is-invalid]="f['dueDate'].invalid && f['dueDate'].touched">
+
+        <div *ngIf="f['dueDate'].invalid && f['dueDate'].touched" class="text-danger small">
+          חובה להזין תאריך
+        </div>
+      </div>
+
+      <!-- Button -->
+      <button type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="form.invalid || isSaving">
+
+  <span *ngIf="!isSaving">
+    {{ isEditMode ? 'עדכון' : 'שמירה' }}
+  </span>
+
+  <span *ngIf="isSaving" class="d-flex justify-content-center align-items-center">
+    <span class="spinner-border spinner-border-sm me-2"></span>
+    שומר...
+  </span>
+
+</button>
+
+    </form>
+  </div>
+</div>

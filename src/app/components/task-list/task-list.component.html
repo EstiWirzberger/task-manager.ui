@@ -1,0 +1,74 @@
+<div class="position-relative">
+
+  <!-- טבלה -->
+  <div class="card shadow-sm mt-4">
+
+    <div class="card-header bg-secondary text-white">
+      רשימת משימות
+    </div>
+
+    <div class="card-body p-0">
+
+      <!-- אם אין משימות -->
+      <div *ngIf="!isLoading && tasks.length === 0" class="text-center p-4 text-muted">
+        אין משימות להצגה
+      </div>
+
+      <!-- טבלה -->
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+
+          <thead class="table-light">
+            <tr>
+              <th>כותרת</th>
+              <th>עדיפות</th>
+              <th>סטטוס</th>
+              <th>תאריך יעד</th>
+              <th class="text-center">פעולות</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let task of tasks">
+
+              <td>
+                <strong>{{ task.title }}</strong>
+                <div class="small text-muted" *ngIf="task.description">
+                  {{ task.description }}
+                </div>
+              </td>
+
+              <td>{{ task.priority }}</td>
+              <td>{{ task.status }}</td>
+              <td>{{ task.dueDate | date:'dd/MM/yyyy' }}</td>
+
+              <td class="text-center">
+
+                <button class="btn btn-sm btn-outline-primary me-2" (click)="onEdit(task)">
+                  ✏️
+                </button>
+
+                <button class="btn btn-sm btn-outline-danger" (click)="onDelete(task.id)">
+                  🗑️
+                </button>
+
+              </td>
+
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 🔄 overlay -->
+  <div *ngIf="isLoading"
+    class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center"
+    style="background: rgba(255,255,255,0.6); z-index: 10;">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+</div>
